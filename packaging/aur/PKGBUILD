@@ -21,7 +21,7 @@ optdepends=(
 
 _source_file="${_repo}-${pkgver}.tar.gz"
 source=("${_source_file}::https://github.com/${_githubuser}/${_repo}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('0000000000000000000000000000000000000000000000000000000000000000')
+sha256sums=('e94f92f09ccc85ee5e4dbac55193335e534a8db7db17dd174be0edb3d9505531')
 
 build() {
   cd "${srcdir}/${_repo}-${pkgver}"

@@ -41,7 +41,7 @@ if [ ! -d "$AUR_REPO" ]; then
         echo "ℹ️  Repositório não existe. Será criado na primeira submissão."
         mkdir -p "$AUR_REPO"
         cd "$AUR_REPO"
-        git init
+        git init -b master
         git remote add origin "ssh://aur@aur.archlinux.org/${PKGNAME}.git"
     }
 else
@@ -51,6 +51,9 @@ else
 fi
 
 cd "$AUR_REPO"
+git config user.name "Agildo Gomes da Silva"
+git config user.email "agomesdasilva99@gmail.com"
+git branch -M master 2>/dev/null || true
 
 # Copiar ficheiros
 echo "📋 Copiando ficheiros..."
