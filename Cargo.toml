@@ -1,0 +1,11 @@
+[package]
+name = "agildowin"
+version = "0.1.0"
+edition = "2024"
+description = "Gerenciador nativo de janelas, pilha de minimização, alternador de layout e Auto Game Mode para Hyprland 0.57+"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

@@ -1,0 +1,14 @@
+[Unit]
+Description=AgildoWin — Hyprland Window Management & Auto Game Mode Daemon
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/agildowin daemon
+KillMode=process
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
