@@ -13,6 +13,6 @@ pkgbase = agildowin
 	optdepends = rofi: seletor interativo de janelas minimizadas (agildowin pick-minimized)
 	optdepends = agildodock: badges de Game Mode e Modo Zen na Barra Superior em tempo real
 	source = AgildoWin-0.1.1.tar.gz::https://github.com/juglesbass/AgildoWin/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = e94f92f09ccc85ee5e4dbac55193335e534a8db7db17dd174be0edb3d9505531
+	sha256sums = 2013d9ab42bb6732d61484cfe827456d88b33cc39753aaba4101bc298cecd8d9
 
 pkgname = agildowin
