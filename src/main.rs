@@ -224,9 +224,26 @@ fn sync_movewindow(addr: &str, ws_id: i64, ws_name: &str) {
     }
 }
 
+fn hydrate_minimized_stack() {
+    let Ok(clients) = hypr::get_clients() else {
+        return;
+    };
+    let live_min: Vec<String> = clients
+        .iter()
+        .filter(|c| c.is_minimized() && c.class != "dev.noctalia.Noctalia")
+        .map(|c| c.address.clone())
+        .collect();
+    let stack_path = state::minimized_stack_path();
+    let mut stack = state::read_stack(&stack_path);
+    if state::reconcile_minimized_stack(&mut stack, &live_min) || !stack_path.exists() {
+        state::write_stack(&stack_path, &stack);
+    }
+}
+
 fn cmd_daemon() -> Result<(), String> {
     gamemode::set_daemon_mode(true);
     let mut auto_engaged = false;
+    hydrate_minimized_stack();
     if let Ok(Some(win)) = hypr::get_active_window() {
         record_focus(&win.address);
     }

@@ -99,6 +99,19 @@ pub fn pick_restore_target(stack: &mut Vec<String>, live_minimized: &[String]) -
     live_minimized.last().cloned()
 }
 
+/// Sincroniza a pilha LIFO com a lista viva de janelas na área 99:
+/// remove endereços fechados/restaurados e acrescenta minimizadas ainda ausentes.
+pub fn reconcile_minimized_stack(stack: &mut Vec<String>, live_minimized: &[String]) -> bool {
+    let before = stack.clone();
+    stack.retain(|a| live_minimized.iter().any(|live| live == a));
+    for addr in live_minimized {
+        if !stack.iter().any(|existing| existing == addr) {
+            push_unique(stack, addr, 64);
+        }
+    }
+    *stack != before
+}
+
 /// Escolhe a janela anterior mais recente no histórico de foco diferente da atual.
 pub fn pick_previous_focus(
     history: &[String],
@@ -135,5 +148,14 @@ mod tests {
             pick_previous_focus(&hist, Some("0x3"), &live).as_deref(),
             Some("0x1")
         );
+    }
+
+    #[test]
+    fn reconcile_remove_obsoletas_e_hidrata_novas_minimizadas() {
+        let mut stack = vec!["0x1".into(), "0xdead".into()];
+        let live = vec!["0x1".into(), "0x2".into()];
+        assert!(reconcile_minimized_stack(&mut stack, &live));
+        assert_eq!(stack, vec!["0x1".to_string(), "0x2".to_string()]);
+        assert!(!reconcile_minimized_stack(&mut stack, &live));
     }
 }
